@@ -1,0 +1,5 @@
+资料/
+build/
+*.log
+.mxproject
+

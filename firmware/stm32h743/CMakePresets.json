@@ -1,0 +1,66 @@
+{
+  "version": 4,
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "${sourceDir}/cmake/gcc-arm-none-eabi.cmake",
+      "environment": {
+        "BUNDLES": "$penv{LOCALAPPDATA}/stm32cube/bundles",
+        "PATH": "$env{BUNDLES}/gnu-tools-for-stm32/15.3.1+st.1/bin;$env{BUNDLES}/ninja/1.13.2+st.1/bin;$penv{PATH}"
+      }
+    },
+    {
+      "name": "Debug",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ST_FREERTOS": "OFF"
+      }
+    },
+    {
+      "name": "Release",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ST_FREERTOS": "OFF"
+      }
+    },
+    {
+      "name": "Debug-RTOS",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "ST_FREERTOS": "ON"
+      }
+    },
+    {
+      "name": "Release-RTOS",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "ST_FREERTOS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "Debug",
+      "configurePreset": "Debug"
+    },
+    {
+      "name": "Release",
+      "configurePreset": "Release"
+    },
+    {
+      "name": "Debug-RTOS",
+      "configurePreset": "Debug-RTOS"
+    },
+    {
+      "name": "Release-RTOS",
+      "configurePreset": "Release-RTOS"
+    }
+  ]
+}
